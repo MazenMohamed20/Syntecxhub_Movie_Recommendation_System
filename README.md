@@ -1,213 +1,76 @@
-# 🎬 Movie Recommendation System
+# Movie Recommendation System
 
-![Python](https://img.shields.io/badge/Python-3.11-blue?style=for-the-badge\&logo=python)
-![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-ML-orange?style=for-the-badge\&logo=scikit-learn)
-![TF-IDF](https://img.shields.io/badge/TF--IDF-Vectorization-blueviolet?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Complete-success?style=for-the-badge)
+A content-based movie recommender: pick a title and get the five most similar movies by title and genre.
 
-> A **Content-Based Movie Recommendation System** built using **TF-IDF Vectorization** and **Cosine Similarity** on the MovieLens dataset.
-> Developed as part of the **SyntecxHub Machine Learning Track — Week 4 Project**.
+This is a small NLP exercise from the SyntecxHub machine learning track (Week 4), built on the MovieLens small dataset. It is a learning project.
 
----
+## How it works
 
-## 📌 Project Overview
+1. Load `movies.csv` (9,742 movies) and `ratings.csv`.
+2. Build one text field per movie: title + genres.
+3. Turn it into TF-IDF vectors (English stop words removed).
+4. Compute pairwise cosine similarity.
+5. `recommend(title, n=5)` returns the `n` movies with the highest similarity to the one you gave.
 
-This project builds a movie recommendation engine that suggests similar movies based on their titles and genres using Natural Language Processing (NLP) techniques.
+The script also draws two exploratory charts (top 10 genres, ratings distribution), saved in the repo as `top 10 movie genres.png` and `ratings distribution.png`.
 
-| Metric                  | Value                   |
-| ----------------------- | ----------------------- |
-| **Recommendation Type** | Content-Based Filtering |
-| **Feature Extraction**  | TF-IDF Vectorization    |
-| **Similarity Measure**  | Cosine Similarity       |
-| **Dataset**             | MovieLens Latest Small  |
-| **Movies**              | 9,742                   |
-| **Ratings**             | 100,836                 |
+## Example output
 
----
+Real output from running the recommender on the included data:
 
-## 📂 Project Structure
+```
+Toy Story (1995)  ->  Toy Story 2 (1999)
+                      Toy Story 3 (2010)
+                      Toy, The (1982)
+                      We're Back! A Dinosaur's Story (1993)
+                      Now and Then (1995)
 
-```text
-Movie-Recommendation-System/
-│
-├── dataset/
-│   ├── movies.csv
-│   ├── ratings.csv
-│   ├── links.csv
-│   └── tags.csv
-│
-├── main.py                  # Build recommendation engine
-├── predict.py               # Test recommendations
-├── requirements.txt
-└── README.md
+Jumanji (1995)    ->  Jumanji: Welcome to the Jungle (2017)
+                      Now and Then (1995)
+                      Toy Story (1995)
+                      Gordy (1995)
+                      Tall Tale (1995)
 ```
 
----
+The first few results are sensible (sequels first). Further down the list shows the limit of the approach: similarity is driven by shared title words and genre tags, so unrelated movies with matching genres, or a shared word like "Toy", can appear.
 
-## 🔄 Pipeline
+## Limitations
 
-```text
-Load Dataset → EDA → Data Cleaning → Feature Engineering
-      → TF-IDF Vectorization → Cosine Similarity
-      → Recommendation Engine → Movie Recommendations
+- Content-based only. It uses the title and genre text, and ignores plot, cast, tags and the 100,836 ratings (ratings are loaded for the charts, not for recommending).
+- No evaluation of recommendation quality.
+- Titles must be typed exactly as in the dataset, including the year, for example `Toy Story (1995)`.
+- `main.py` reads the CSV files through absolute Windows paths from the author's machine.
+
+## Stack
+
+Python, pandas, NumPy, scikit-learn (TF-IDF, cosine similarity), matplotlib, seaborn.
+
+## Repository layout
+
+```
+main.py               loads data, draws charts, builds the similarity matrix, defines recommend()
+predict.py            asks for a title and prints recommendations
+movies.csv            MovieLens movies
+ratings.csv           MovieLens ratings
+requirements.txt
 ```
 
-### Step-by-step
-
-### **1. Load Dataset**
-
-```python
-movies = pd.read_csv("dataset/movies.csv")
-ratings = pd.read_csv("dataset/ratings.csv")
-```
-
----
-
-### **2. Exploratory Data Analysis (EDA)**
-
-```python
-print(movies.shape)
-print(ratings.shape)
-
-movies.isnull().sum()
-ratings.isnull().sum()
-```
-
----
-
-### **3. Data Cleaning**
-
-```python
-movies = movies.drop_duplicates()
-movies = movies.fillna("")
-```
-
----
-
-### **4. Feature Engineering**
-
-```python
-movies["content"] = movies["title"] + " " + movies["genres"]
-```
-
----
-
-### **5. TF-IDF Vectorization**
-
-```python
-tfidf = TfidfVectorizer(stop_words="english")
-tfidf_matrix = tfidf.fit_transform(movies["content"])
-```
-
----
-
-### **6. Cosine Similarity**
-
-```python
-cosine_sim = cosine_similarity(tfidf_matrix, tfidf_matrix)
-```
-
----
-
-### **7. Recommendation Function**
-
-```python
-recommend("Toy Story (1995)")
-```
-
----
-
-## 📊 Sample Results
-
-**Input**
-
-```text
-Toy Story (1995)
-```
-
-**Recommended Movies**
-
-```text
-Toy Story 2 (1999)
-A Bug's Life (1998)
-Monsters, Inc. (2001)
-Finding Nemo (2003)
-Cars (2006)
-```
-
----
-
-## 🚀 How to Run
-
-### 1. Clone the repository
+## Run it locally
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/Syntecxhub_Movie_Recommendation_System.git
+git clone https://github.com/MazenMohamed20/Syntecxhub_Movie_Recommendation_System.git
 cd Syntecxhub_Movie_Recommendation_System
-```
-
-### 2. Install dependencies
-
-```bash
 pip install -r requirements.txt
 ```
 
-### 3. Build the recommendation engine
-
-```bash
-python main.py
-```
-
-### 4. Test movie recommendations
+In `main.py`, replace the two `E:\Internships\...` paths with `movies.csv` and `ratings.csv`. Then:
 
 ```bash
 python predict.py
 ```
 
----
+`predict.py` imports `main.py`, so it also runs the charts first.
 
-## 🧰 Tech Stack
+## Author
 
-* **Python 3.11**
-* **Pandas**
-* **NumPy**
-* **Matplotlib**
-* **Seaborn**
-* **Scikit-Learn**
-* **TF-IDF Vectorizer**
-* **Cosine Similarity**
-
----
-
-## 📈 Key Insights
-
-* Built a **Content-Based Recommendation System** using movie metadata.
-* Combined movie titles and genres to create meaningful text features.
-* Used **TF-IDF Vectorization** to convert text into numerical vectors.
-* Applied **Cosine Similarity** to measure similarity between movies.
-* Successfully generated personalized movie recommendations with a lightweight and efficient approach.
-
----
-
-## 🔮 Future Improvements
-
-* Add movie posters using the TMDB API.
-* Build an interactive Streamlit web application.
-* Implement Collaborative Filtering.
-* Develop a Hybrid Recommendation System.
-* Add user-based personalized recommendations.
-
----
-
-## 👤 Author
-
-**Mazen Mohamed**
-Machine Learning Trainee — SyntecxHub
-
-[![GitHub](https://img.shields.io/badge/GitHub-Profile-black?style=flat\&logo=github)](https://github.com/MazenMohamed20)
-
----
-
-## 📜 License
-
-This project is open source and available under the **MIT License**.
+Mazen Mohamed Fayez, [@MazenMohamed20](https://github.com/MazenMohamed20)
