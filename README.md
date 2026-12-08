@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/MazenMohamed20/MazenMohamed20/main/assets/14-repo-movie-recs.png" alt="movie-recs" width="100%">
+</p>
+
 # Movie Recommendation System
 
 A content-based movie recommender: pick a title and get the five most similar movies by title and genre.
@@ -74,3 +78,4 @@ python predict.py
 ## Author
 
 Mazen Mohamed Fayez, [@MazenMohamed20](https://github.com/MazenMohamed20)
+
